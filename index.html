@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PFS Delivery Time Map | Product Fulfillment Solutions</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root{
+    --pfs-orange:#f7941d;
+    --pfs-orange-dark:#e07d05;
+    --pfs-navy:#1b2a4a;
+    --pfs-ink:#2c2c2c;
+    --pfs-gray:#5a6473;
+    --pfs-light:#f5f7fa;
+    --pfs-line:#e3e8ef;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Helvetica,Arial,sans-serif;
+    color:var(--pfs-ink);
+    background:#ffffff;
+    line-height:1.55;
+  }
+  /* ---------- Header ---------- */
+  header.site{border-bottom:1px solid var(--pfs-line);}
+  header.site .bar{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;flex-wrap:wrap;gap:20px;
+  }
+  header.site .logo img{height:74px;width:auto;display:block;}
+  header.site nav{display:flex;align-items:center;gap:26px;}
+  header.site nav a{color:var(--pfs-ink);text-decoration:none;font-weight:600;font-size:15px;}
+  header.site nav a:hover{color:var(--pfs-orange);}
+  .cta{
+    background:var(--pfs-orange);color:#fff;text-decoration:none;
+    padding:12px 22px;border-radius:6px;font-weight:700;font-size:15px;
+    transition:background .2s;white-space:nowrap;
+  }
+  .cta:hover{background:var(--pfs-orange-dark);}
+  .phone{font-weight:700;color:var(--pfs-navy);font-size:15px;}
+  /* ---------- Hero ---------- */
+  .hero{
+    text-align:center;padding:54px 24px 30px;
+    background:linear-gradient(180deg,#fff 0%,var(--pfs-light) 100%);
+  }
+  .hero .eyebrow{
+    text-transform:uppercase;letter-spacing:2px;color:var(--pfs-orange);
+    font-weight:700;font-size:13px;margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:42px;color:var(--pfs-navy);font-weight:800;line-height:1.15;
+    margin-bottom:18px;
+  }
+  .hero h1 .accent{color:var(--pfs-orange);}
+  .hero p{max-width:760px;margin:0 auto;font-size:18px;color:var(--pfs-gray);}
+  /* ---------- Map section ---------- */
+  .map-wrap{max-width:1100px;margin:30px auto 10px;padding:0 24px;position:relative;}
+  .toggle{display:flex;justify-content:center;margin:0 auto 16px;}
+  .seg{
+    font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    border:1px solid var(--pfs-orange);background:#fff;color:var(--pfs-orange);
+    padding:9px 22px;transition:.15s;
+  }
+  .seg:first-child{border-radius:6px 0 0 6px;border-right:none;}
+  .seg:last-child{border-radius:0 6px 6px 0;}
+  .seg.active{background:var(--pfs-orange);color:#fff;}
+  .seg:disabled{opacity:.45;cursor:wait;}
+  .map-card{
+    border:1px solid var(--pfs-line);border-radius:14px;overflow:hidden;
+    box-shadow:0 10px 34px rgba(27,42,74,.10);background:#fff;position:relative;
+  }
+  #map{width:100%;height:620px;}
+  .map-logo{
+    position:absolute;top:18px;left:22px;z-index:5;
+    background:rgba(255,255,255,.92);padding:10px 14px;border-radius:8px;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+  }
+  .map-logo img{height:48px;width:auto;display:block;}
+  .map-caption{
+    text-align:center;color:var(--pfs-gray);font-size:13px;
+    margin:14px auto 0;max-width:900px;padding:0 24px;
+  }
+  /* ---------- Stats strip ---------- */
+  .stats{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:14px;
+    max-width:1100px;margin:34px auto;padding:0 24px;
+  }
+  .stat{
+    flex:1 1 200px;background:var(--pfs-navy);color:#fff;border-radius:12px;
+    padding:24px 20px;text-align:center;
+  }
+  .stat .num{font-size:30px;font-weight:800;color:var(--pfs-orange);}
+  .stat .lbl{font-size:14px;color:#c9d2e3;margin-top:4px;}
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:var(--pfs-navy);text-align:center;color:#fff;
+    padding:46px 24px;margin-top:20px;
+  }
+  .cta-band h2{font-size:28px;margin-bottom:10px;}
+  .cta-band p{color:#c9d2e3;margin-bottom:22px;font-size:17px;}
+  footer{padding:22px 24px;text-align:center;color:var(--pfs-gray);font-size:13px;}
+  @media(max-width:820px){
+    header.site nav{display:none;}
+    .hero h1{font-size:30px;}
+    #map{height:460px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+ <div class="bar">
+  <a class="logo" href="https://productfulfillmentsolutions.com/">
+    <img src="https://productfulfillmentsolutions.com/wp-content/uploads/2023/10/cropped-logo-2.png" alt="Product Fulfillment Solutions">
+  </a>
+  <nav>
+    <a href="https://productfulfillmentsolutions.com/why-product-fulfillment-solutions/">Why PFS</a>
+    <a href="https://productfulfillmentsolutions.com/order-fulfillment/">Order Fulfillment</a>
+    <a href="https://productfulfillmentsolutions.com/3pl-pricing-made-simple/">Pricing</a>
+    <span class="phone">800.893.9331</span>
+  </nav>
+  <a class="cta" href="https://productfulfillmentsolutions.com/contact-product-fulfillment-solutions/">Talk to an expert</a>
+ </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Our Location</div>
+  <h1>Central Location. <span class="accent">Faster Delivery.</span> Lower Cost.</h1>
+  <p>From our Cincinnati distribution center, most U.S. customers are just one to three days away by ground. Shorter routes cut zones, miles, and damage, so you hit delivery promises while protecting margins.</p>
+</section>
+
+<div class="map-wrap">
+  <div class="toggle">
+    <button id="btnTime" class="seg active" onclick="setView('time')">Delivery Time</button>
+    <button id="btnDensity" class="seg" disabled onclick="setView('density')">Population Density&nbsp;&#8230;</button>
+  </div>
+  <div class="map-card">
+    <div class="map-logo">
+      <img src="https://productfulfillmentsolutions.com/wp-content/uploads/2023/10/cropped-logo-2.png" alt="PFS">
+    </div>
+    <div id="map"></div>
+  </div>
+  <p class="map-caption" id="cap">
+    Approximate ground transit time in business days from our Cincinnati, OH hub (&#9733;).
+    Use the toggle above to switch to <strong>Population Density</strong> and see where U.S. demand concentrates relative to our delivery reach.
+  </p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="num">80%</div><div class="lbl">of the U.S. reached in 1&ndash;3 days</div></div>
+  <div class="stat"><div class="num">99.96%</div><div class="lbl">On-time shipping</div></div>
+  <div class="stat"><div class="num">99.98%</div><div class="lbl">Order accuracy</div></div>
+  <div class="stat"><div class="num">99.97%</div><div class="lbl">Inventory accuracy</div></div>
+</div>
+
+<div class="cta-band">
+  <h2>Ship from the center of the country.</h2>
+  <p>Let's design a program for your products, channels, and timelines.</p>
+  <a class="cta" href="https://productfulfillmentsolutions.com/contact-product-fulfillment-solutions/">Talk to an expert</a>
+</div>
+
+<footer>
+  &copy; 2026 Product Fulfillment Solutions &nbsp;|&nbsp; Distribution Center &mdash; Cincinnati, OH
+</footer>
+
+<script>
+/* ============ View 1: ground transit days from Cincinnati 45246 (approx) ============ */
+var stateCodes = ["AL","AZ","AR","CA","CO","CT","DE","FL","GA","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC"];
+var transit =    [ 3,  4,  3,  5,  4,  2,  2,  3,  2,  5,  2,  1,  2,  3,  1,  3,  3,  2,  2,  2,  3,  3,  2,  5,  3,  5,  2,  2,  4,  2,  2,  4,  1,  3,  5,  2,  2,  2,  3,  2,  3,  4,  2,  2,  5,  1,  2,  4,  2];
+
+var stateLayer = {
+  type:"choropleth",
+  locationmode:"USA-states",
+  locations:stateCodes,
+  z:transit,
+  name:"Transit days",
+  zmin:1, zmax:5,
+  colorscale:[
+    [0.0,"#00441b"],   /* 1 day  - darkest green (fastest) */
+    [0.25,"#238b45"],  /* 2 */
+    [0.5,"#41ab5d"],   /* 3 */
+    [0.75,"#74c476"],  /* 4 */
+    [1.0,"#c7e9c0"]    /* 5 day  - palest green (slowest) */
+  ],
+  marker:{line:{color:"#ffffff",width:1}},
+  colorbar:{
+    title:{text:"Transit<br>days",side:"top"},
+    tickvals:[1,2,3,4,5], ticktext:["1","2","3","4","5+"],
+    len:0.7, thickness:16, x:1.0, outlinewidth:0
+  },
+  hovertemplate:"%{location}: ~%{z} business day(s)<extra></extra>"
+};
+
+/* ---------- Cincinnati hub star (always on) ---------- */
+var hub = {
+  type:"scattergeo",
+  locationmode:"USA-states",
+  lat:[39.10], lon:[-84.51],
+  text:["Cincinnati, OH — PFS Distribution Center"],
+  name:"PFS Hub",
+  mode:"markers",
+  marker:{symbol:"star",size:22,color:"#FFD23F",line:{color:"#b8860b",width:1.5}},
+  hovertemplate:"%{text}<extra></extra>"
+};
+
+var layout = {
+  geo:{ scope:"usa", showlakes:true, lakecolor:"#eaf2fb",
+        bgcolor:"rgba(0,0,0,0)", landcolor:"#f5f7fa", subunitcolor:"#ffffff" },
+  margin:{l:0,r:0,t:10,b:0},
+  paper_bgcolor:"rgba(0,0,0,0)",
+  showlegend:false
+};
+
+var config = {
+  responsive:true, displaylogo:false,
+  toImageButtonOptions:{format:"png",filename:"PFS_Delivery_Map",scale:2}
+};
+
+/* Plot delivery-time view immediately; county density loads in the background. */
+Plotly.newPlot("map",[stateLayer,hub],layout,config);
+
+/* ============ View 2: county population density (loads in your browser) ============ */
+var GEOJSON_URL = "https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json";
+var DENSITY_URL = "https://raw.githubusercontent.com/camillol/cs424p3/master/data/Population-Density%20By%20County.csv";
+var countyLoaded = false;
+
+var greens9 = ["#f7fcf5","#e5f5e0","#c7e9c0","#a1d99b","#74c476","#41ab5d","#238b45","#006d2c","#00441b"];
+var bandLabels = ["<1","1–10","10–25","25–50","50–100","100–500","500–1k","1k–10k","10k+"];
+function bucket(d){
+  if(d<1)return 0; if(d<10)return 1; if(d<25)return 2; if(d<50)return 3;
+  if(d<100)return 4; if(d<500)return 5; if(d<1000)return 6; if(d<10000)return 7; return 8;
+}
+function discreteScale(colors){
+  var cs=[], n=colors.length;
+  for(var i=0;i<n;i++){ cs.push([i/n,colors[i]]); cs.push([(i+1)/n,colors[i]]); }
+  return cs;
+}
+function parseCSVLine(line){
+  var out=[],cur="",q=false;
+  for(var i=0;i<line.length;i++){var ch=line[i];
+    if(ch=='"'){q=!q;}
+    else if(ch==',' && !q){out.push(cur);cur="";}
+    else cur+=ch;}
+  out.push(cur); return out;
+}
+
+Promise.all([
+  fetch(GEOJSON_URL).then(function(r){return r.json();}),
+  fetch(DENSITY_URL).then(function(r){return r.text();})
+]).then(function(res){
+  var geo = res[0];
+  var rows = res[1].split(/\r?\n/);
+  var fips=[], z=[], txt=[];
+  for(var i=1;i<rows.length;i++){
+    if(!rows[i]) continue;
+    var f = parseCSVLine(rows[i]);
+    if(f.length<7) continue;
+    var n = parseInt(f[4],10);            // county FIPS as int (e.g. 1001)
+    var d = parseFloat(f[6]);             // persons per sq mile
+    if(!(n>=1000) || isNaN(d)) continue;  // skip state-total rows
+    var id = String(n).padStart(5,"0");   // -> "01001"
+    var name = (f[5]||"").replace(/"/g,"");
+    fips.push(id); z.push(bucket(d));
+    txt.push(name + ": " + d.toLocaleString() + " / sq mi");
+  }
+
+  var countyLayer = {
+    type:"choropleth",
+    geojson:geo,
+    locations:fips,
+    z:z,
+    text:txt,
+    name:"Population density",
+    zmin:-0.5, zmax:8.5,
+    colorscale:discreteScale(greens9),
+    marker:{line:{color:"rgba(255,255,255,0.35)",width:0.2}},
+    colorbar:{
+      title:{text:"People<br>/ sq mi",side:"top"},
+      tickvals:[0,1,2,3,4,5,6,7,8], ticktext:bandLabels,
+      len:0.85, thickness:16, x:1.0, outlinewidth:0
+    },
+    hovertemplate:"%{text}<extra></extra>",
+    visible:false
+  };
+
+  /* traces become: 0=state, 1=hub, 2=county */
+  Plotly.addTraces("map", countyLayer).then(function(){
+    countyLoaded = true;
+    var b = document.getElementById("btnDensity");
+    b.disabled = false;
+    b.innerHTML = "Population Density";
+  });
+}).catch(function(err){
+  var b = document.getElementById("btnDensity");
+  b.innerHTML = "Population Density (needs internet)";
+  console.warn("County density load failed:", err);
+});
+
+/* ---------- toggle between the two views ---------- */
+function setView(v){
+  var time = (v==="time");
+  if(!time && !countyLoaded) return;
+  /* order: 0=state, 1=hub, 2=county */
+  Plotly.restyle("map", "visible", time ? [true,true,false] : [false,true,true]);
+  document.getElementById("btnTime").classList.toggle("active", time);
+  document.getElementById("btnDensity").classList.toggle("active", !time);
+  document.getElementById("cap").innerHTML = time
+    ? 'Approximate ground transit time in business days from our Cincinnati, OH hub (&#9733;). Transit bands are estimates radiating from ZIP 45246 — not pulled from live carrier or shipment data.'
+    : 'U.S. county population density (persons per square mile, U.S. Census). The PFS hub (&#9733;) sits inside the dense Midwest/Eastern corridor where the majority of U.S. customers live.';
+}
+</script>
+</body>
+</html>
